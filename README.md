@@ -8,7 +8,7 @@
 - Muhammad Abu Bakar (2024332)
 - Muhammad Sudais (2024469)
 
-[Watch the demo video](demo.mp4) · [GitHub repository](https://github.com/YOUR-USERNAME/gikronicles)
+[Watch the demo video](https://drive.google.com/drive/folders/1gnciA0KN_Q7v5OIkcuNLttoXd4H7JYMY?dmr=1&ec=wgc-drive-globalnav-goto) 
 
 An AI multi-agent companion for students at the Ghulam Ishaq Khan Institute (GIKI), Topi. It brings three things together that students currently juggle across WhatsApp groups and notebooks: society events, meals and short trips around campus, and daily spending.
 
