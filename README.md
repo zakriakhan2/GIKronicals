@@ -1,5 +1,15 @@
 # Gikronicles
 
+**CS325 Software Engineering**
+
+**Team members**
+
+- Muhammad Zakria Khan (2024493)
+- Muhammad Abu Bakar (2024332)
+- Muhammad Sudais (2024469)
+
+[Watch the demo video](demo.mp4) · [GitHub repository](https://github.com/YOUR-USERNAME/gikronicles)
+
 An AI multi-agent companion for students at the Ghulam Ishaq Khan Institute (GIKI), Topi. It brings three things together that students currently juggle across WhatsApp groups and notebooks: society events, meals and short trips around campus, and daily spending.
 
 Built with Next.js (App Router, TypeScript), Tailwind CSS, Prisma and SQLite. Everything runs locally with no external database.
@@ -34,6 +44,21 @@ This calls the Events agent, then the Expense agent (cafe spending over 30 days)
 **AI mode and local mode.** With a free **Gemini** key (Google AI Studio, official `@google/genai` SDK) or a paid **Claude** key, each agent uses the language model with tool calling. Without a key, or if a model call fails, each agent falls back to a built-in rule-based version that uses the same database and services, so the app always works. The free Gemini tier has rate limits, so a burst of hub questions may briefly fall back to the built-in answers.
 
 To enable AI mode, create a key at https://aistudio.google.com/apikey, put it in `.env` as `GEMINI_API_KEY="..."` and restart. Then open http://localhost:3000/api/agents/status while signed in to check the connection.
+
+### Tool calling
+
+| Used by | Tools |
+|---------|-------|
+| Main agent | `ask_events_agent`, `ask_expense_agent`, `ask_trip_agent`, `ask_knowledge_agent` |
+| Events | `search_events`, `get_event_details`, `get_society_profile` |
+| Expenses | `log_expense`, `list_recent_expenses`, `get_spending_summary`, `get_budget_status` |
+| Planning | `search_places`, `estimate_outing_cost`, `check_budget_fit` |
+
+## AI models
+
+- **Gemini:** `gemini-flash-latest`, with `gemini-2.5-flash` and `gemini-3.5-flash` as fallbacks.
+- **Claude:** `claude-sonnet-5-5` by default when a Claude key is used.
+- **Embeddings:** `gemini-embedding-001`, with `text-embedding-004` as a fallback.
 
 ## RAG pipeline, MCP, Skills
 
