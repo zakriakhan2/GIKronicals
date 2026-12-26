@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE: SQLite has no native enums in Prisma 5, so enum-like fields are Strings.
+// Allowed values live in lib/constants.ts and are validated in application code.
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         String    @default("STUDENT") // STUDENT | SOCIETY
+  monthlyBudget Int      @default(15000) // PKR per month; 0 means no budget set
+  createdAt    DateTime  @default(now())
+  society      Society?
+  expenses     Expense[]
+}
+
+model Society {
+  id         String   @id @default(cuid())
+  name       String   @unique
+  shortName  String
+  slug       String   @unique
+  category   String // ENGINEERING | COMPUTING_SCIENCE | ARTS_MEDIA_COMMUNITY
+  affiliation String?
+  background String
+  flagships  String   @default("") // comma-separated flagship initiatives
+  userId     String?  @unique
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  events     Event[]
+  createdAt  DateTime @default(now())
+}
+
+model Event {
+  id                String   @id @default(cuid())
+  title             String
+  societyId         String
+  society           Society  @relation(fields: [societyId], references: [id], onDelete: Cascade)
+  startsAt          DateTime
+  endsAt            DateTime?
+  venue             String
+  category          String // TECHNICAL | WORKSHOP | COMPETITION | CONFERENCE | CULTURAL | ACADEMIC | SOCIAL | SPORTS
+  description       String
+  pastEditions      String   @default("[]") // JSON: [{ year, when, summary }]
+  societyBackground String   @default("") // snapshot of the society's background for agent context
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([startsAt])
+  @@index([societyId])
+}
+
+model Place {
+  id              String   @id @default(cuid())
+  name            String   @unique
+  kind            String // DINE | TRIP
+  category        String // cuisine or outing vibe
+  location        String
+  description     String
+  avgCost         Int // PKR per person, typical
+  minCost         Int
+  maxCost         Int
+  distanceKm      Float
+  durationMinutes Int? // typical time on site (trips)
+  tags            String   @default("") // comma-separated
+  createdAt       DateTime @default(now())
+}
+
+model Expense {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category  String // MESS | CAMPUS_CAFE | CAMPUS_RESTAURANT | TRIP_OUTING
+  amount    Int // PKR
+  note      String   @default("")
+  placeName String?
+  spentAt   DateTime @default(now())
+  createdAt DateTime @default(now())
+
+  @@index([userId, spentAt])
+}
